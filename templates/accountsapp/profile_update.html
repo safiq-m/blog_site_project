@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Edit Profile</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input name="first_name" value="{{ user.first_name }}"><br>
+    <input name="last_name" value="{{ user.last_name }}"><br>
+    <input name="email" value="{{ user.email }}"><br>
+    <input name="phone" value="{{ user.profile.phone }}"><br>
+    <input type="file" name="profile_pic"><br>
+    <button>Update</button>
+</form>
+
+</body>
+</html>

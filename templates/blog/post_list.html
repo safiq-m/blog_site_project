@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>All Blog Posts</h2>
+
+<form method="get">
+    <input type="text" name="q" placeholder="Search posts">
+    <button type="submit">Search</button>
+</form>
+
+<a href="{% url 'post_create' %}">Create New Post</a>
+
+<hr>
+
+{% for post in posts %}
+    <h3>{{ post.title }}</h3>
+    <img src="{{ post.image.url }}" width="250">
+    <p>{{ post.content }}</p>
+    <small>By {{ post.author.username }}</small>
+
+    {% if post.author == user %}
+        <a href="{% url 'post_update' post.id %}">Edit</a>
+        <a href="{% url 'post_delete' post.id %}">Delete</a>
+    {% endif %}
+
+    <h4>Comments</h4>
+
+    {% for comment in post.comments.all %}
+        <p>{{ comment.user }} : {{ comment.text }}
+        {% if comment.user == user %}
+            <a href="{% url 'delete_comment' comment.id %}">X</a>
+        {% endif %}
+        </p>
+    {% empty %}
+        <p>No comments yet</p>
+    {% endfor %}
+
+    <form method="post" action="{% url 'add_comment' post.id %}">
+        {% csrf_token %}
+        <input type="text" name="text" placeholder="Add comment">
+        <button>Add</button>
+    </form>
+
+    <hr>
+{% endfor %}
+
+{% if posts.has_previous %}
+    <a href="?page={{ posts.previous_page_number }}">Previous</a>
+{% endif %}
+
+{% if posts.has_next %}
+    <a href="?page={{ posts.next_page_number }}">Next</a>
+{% endif %}
+
+</body>
+</html>

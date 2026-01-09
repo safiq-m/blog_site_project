@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>My Profile</h2>
+
+<img src="{{ user.profile.profile_pic.url }}" width="150"><br>
+
+<p>Username: {{ user.username }}</p>
+<p>Name: {{ user.first_name }} {{ user.last_name }}</p>
+<p>Email: {{ user.email }}</p>
+<p>Phone: {{ user.profile.phone }}</p>
+
+<a href="{% url 'profile_update' %}">Edit Profile</a>
+
+</body>
+</html>
